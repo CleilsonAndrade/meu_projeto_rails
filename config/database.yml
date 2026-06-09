@@ -1,0 +1,21 @@
+default: &default
+  adapter: oracle_enhanced
+  host: 1207.0.0.1
+  port: 1521
+  database: TESTE          # No Oracle Enhanced, o "database" recebe o Service Name
+  username: TESTE
+  password: TESTE
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+
+# AVISO IMPORTANTE SOBRE O AMBIENTE DE TESTE:
+# Por padrão, o Rails tenta apagar e recriar o banco de 'test' baseado no de 'development'.
+# Como você está conectando a um banco Oracle corporativo/existente, deixei o bloco de test 
+# apontando para o SQLite padrão para evitar que o Rails tente rodar comandos destrutivos no Oracle.
+test:
+  adapter: sqlite3
+  database: storage/test.sqlite3
+  max_connections: 5
+  timeout: 5000
